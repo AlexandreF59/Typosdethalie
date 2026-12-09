@@ -25,28 +25,34 @@ def lire_infos_txt(chemin_fichier):
         "dimensions": "Non précisées",
         "description": ""
     }
-    with open(chemin_fichier, "r", encoding="utf-8-sig") as f:
-        for ligne in f:
-            if ":" in ligne:
-                cle, valeur = ligne.split(":", 1)
-                cle = cle.strip().lower()
-                valeur = valeur.strip()
-                if cle == "titre":
-                    infos["titre"] = valeur
-                elif cle in ["catégorie", "categorie"]:
-                    infos["categorie"] = valeur
-                elif cle == "prix":
-                    infos["prix"] = valeur
-                elif cle in ["disponibilité", "disponibilite"]:
-                    infos["disponibilite"] = valeur
-                elif cle in ["délai", "delai"]:
-                    infos["delai"] = valeur
-                elif cle in ["mots-clés", "mots-cles", "mots clefs"]:
-                    infos["mots_cles"] = [m.strip() for m in valeur.split(",") if m.strip()]
-                elif cle == "dimensions":
-                    infos["dimensions"] = valeur
-                elif cle == "description":
-                    infos["description"] = valeur
+    try:
+        with open(chemin_fichier, "r", encoding="utf-8-sig") as f:
+            lignes = f.readlines()
+    except UnicodeDecodeError:
+        with open(chemin_fichier, "r", encoding="cp1252") as f:
+            lignes = f.readlines()
+
+    for ligne in lignes:
+        if ":" in ligne:
+            cle, valeur = ligne.split(":", 1)
+            cle = cle.strip().lower()
+            valeur = valeur.strip()
+            if cle == "titre":
+                infos["titre"] = valeur
+            elif cle in ["catégorie", "categorie"]:
+                infos["categorie"] = valeur
+            elif cle == "prix":
+                infos["prix"] = valeur
+            elif cle in ["disponibilité", "disponibilite"]:
+                infos["disponibilite"] = valeur
+            elif cle in ["délai", "delai"]:
+                infos["delai"] = valeur
+            elif cle in ["mots-clés", "mots-cles", "mots clefs"]:
+                infos["mots_cles"] = [m.strip() for m in valeur.split(",") if m.strip()]
+            elif cle == "dimensions":
+                infos["dimensions"] = valeur
+            elif cle == "description":
+                infos["description"] = valeur
     return infos
 
 
